@@ -117,3 +117,4 @@ own email. Each person only sees their own entries by default.
 
 To make someone else an admin later, run the same `update profiles set
 is_admin = true where id = '...'` with their user ID instead.
+test
