@@ -1,0 +1,16 @@
+{
+  "name": "Cloth Ledger",
+  "short_name": "Ledger",
+  "description": "Daily income, expense and credit customer tracker",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F1EDE3",
+  "theme_color": "#3D6B63",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
