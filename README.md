@@ -8,6 +8,9 @@ A Next.js web app for a clothes wholesale business: daily cash/online income
 - Add income/expense entries in one tap (cash or online)
 - Credit customers: track who owes you, record new credit sales and payments
 - Full transaction history with date range + cash/online filters
+- Each staff login only sees their own entries; **admins see everyone's data**
+  on a dedicated **Admin Dashboard** with charts (daily income/expense trend,
+  cash vs online split, per-staff breakdown, top credit customers)
 - Login-protected (only you/your staff can see the data)
 - Installable on a phone home screen like an app (PWA)
 
@@ -94,5 +97,23 @@ Visit `http://localhost:3000`.
 
 ## Adding a staff member later
 Have them open the app and use "Create one" on the sign-in screen with their
-own email — they'll immediately see the same shared business data, since all
-authenticated users share access under the current security rules.
+own email. Each person only sees their own entries by default.
+
+## Part 5 — Enable per-user data + an admin dashboard
+
+1. In Supabase, open **SQL Editor → New query**.
+2. Copy everything from `supabase/migration_admin.sql` in this project, paste
+   it in, and click **Run**. This adds a `profiles` table, makes each
+   person's data private to them, and lets admins see everything.
+3. Find your own user ID: **Authentication → Users**, copy the UUID next to
+   your email.
+4. Run this one line (replace the placeholder) to make yourself an admin:
+   ```sql
+   update profiles set is_admin = true where id = 'PASTE-YOUR-USER-ID-HERE';
+   ```
+5. Redeploy or just refresh the live site and sign in again — you'll now see
+   an **Admin Dashboard** tab in the nav with charts covering everyone's
+   entries. Regular staff logins won't see that tab at all.
+
+To make someone else an admin later, run the same `update profiles set
+is_admin = true where id = '...'` with their user ID instead.

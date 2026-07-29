@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { supabase } from "@/lib/supabaseClient";
+import { useProfile } from "@/contexts/ProfileContext";
 
-const links = [
+const baseLinks = [
   { href: "/", label: "Today" },
   { href: "/transactions", label: "Transactions" },
   { href: "/customers", label: "Credit Customers" },
@@ -12,6 +13,10 @@ const links = [
 
 export default function Nav() {
   const pathname = usePathname();
+  const { profile } = useProfile();
+  const links = profile?.is_admin
+    ? [...baseLinks, { href: "/admin", label: "Admin Dashboard" }]
+    : baseLinks;
 
   return (
     <header className="bg-paper sticky top-0 z-10">

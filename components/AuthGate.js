@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabaseClient";
+import { ProfileProvider } from "@/contexts/ProfileContext";
 
 export default function AuthGate({ children }) {
   const [session, setSession] = useState(undefined);
@@ -104,5 +105,5 @@ export default function AuthGate({ children }) {
     );
   }
 
-  return children;
+  return <ProfileProvider session={session}>{children}</ProfileProvider>;
 }
